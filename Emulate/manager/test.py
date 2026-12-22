@@ -146,7 +146,7 @@ class GraphRAGRetriever:
                         retrieved.setdefault(u, {"paths": []})["paths"].append(reason)
 
             # 2. 作者扩展
-            if self.allow_co_author and "writes" in self.graph.node_types:
+            if self.allow_co_author and ('author', 'writes', 'article') in self.graph.edge_types:
                 # 获取作者节点
                 # article <- writes - author
                 aw_src, aw_dst = self.graph['author', 'writes', 'article'].edge_index

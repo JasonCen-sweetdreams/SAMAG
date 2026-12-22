@@ -283,7 +283,7 @@ class GraphRAGRetriever:
                         next_level.add(u)
                         retrieved.setdefault(u, {"paths": []})["paths"].append(reason)
 
-            if self.allow_co_author and "writes" in self.graph.node_types:
+            if self.allow_co_author and ('author', 'writes', 'article') in self.graph.edge_types:
                 # article <- writes - author
                 aw_src, aw_dst = self.graph['author', 'writes', 'article'].edge_index
                 # article -> authored_by -> author
@@ -657,7 +657,7 @@ class HybridMovieRetriever(BaseRetriever):
         vector_results = self.vector_retriever.get_relevant_documents(query, **kwargs)
         
         graph_results = []
-        2) Graph-retrieval path
+        # 2) Graph-retrieval path
         if user_id:
             graph_results = self.graph_retriever.retrieve_by_user_id(user_id=user_id, k=self.k_graph)
 
